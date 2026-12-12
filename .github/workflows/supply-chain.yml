@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.94.0
 
@@ -37,7 +37,7 @@ jobs:
             echo "No workspace packages; skipping cargo deny."
           fi
 
-      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25
+      - uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd
         if: steps.pkgs.outputs.count != '0'
         with:
           command: check
@@ -61,12 +61,12 @@ jobs:
             echo "No Cargo.lock; skipping cargo audit."
           fi
 
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         if: steps.lock.outputs.present == 'true'
         with:
           toolchain: 1.94.0
 
-      - uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21
+      - uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c
         if: steps.lock.outputs.present == 'true'
         with:
           tool: cargo-audit@0.22.2
